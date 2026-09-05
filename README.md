@@ -43,14 +43,9 @@ UT3 Oxide improves upon the [prototype](https://utttai.netlify.app/) by having:
 - Clearer UI
 - Substantial performance improvements
 
-Additionally, the project enabled deepening my understanding of binary and
-bitwise operations in a performance context
-
 ## Quick Start
 
-To try it out, download a pre-compiled binary for
-your system from the [releases](https://github.com/cifres/ut3-oxide/releases),
-then run the following in a terminal:
+To try it out, download a pre-compiled binary for your system from the [releases](https://github.com/cifres/ut3-oxide/releases), then run the following in a terminal:
 
 ```bash
 ./ut3_oxide pva
@@ -65,7 +60,7 @@ then run the following in a terminal:
 
 ```bash
 # Clone or manually download from releases
-git clone github.com/cifres/ut3-oxide
+git clone https://github.com/cifres/ut3-oxide.git
 
 # Change directory and build
 cd ut3-oxide
@@ -93,12 +88,7 @@ cargo bench --profile release
 ### Examples
 
 > [!IMPORTANT]
-> `Depth`'s *parity*, i.e. whether it is odd or even, affects the
-> AI's play style! An odd parity results in slightly more
-> optimistic/aggressive whereas an even parity considerate. This is partly due
-> to the [*horizon effect*](https://en.wikipedia.org/wiki/Horizon_effect)
-> where the AI stops evaluation a position when the next move flips the tables
-unexpectedly.
+> `Depth`'s *parity*, i.e. whether it is odd or even, affects the AI's play style! An odd parity results in slightly more optimistic/aggressive whereas an even parity considerate. This is partly due to the [*horizon effect*](https://en.wikipedia.org/wiki/Horizon_effect) where the AI stops evaluation a position when the next move flips the tables unexpectedly.
 
 ```bash
 # ./ut3_oxide pva [depth=5]
@@ -107,9 +97,7 @@ unexpectedly.
 ./ut3_oxide pva 4
 ```
 
-Alternatively, you may pit two AIs against each other at specified search
-depths. Both AIs look 5 moves ahead per turn, play 100 games total, and
-report the results:
+Alternatively, you may pit two AIs against each other at specified search depths. Both AIs look 5 moves ahead per turn, play 100 games total, and report the results:
 
 > [!NOTE]
 > Delay is in *milliseconds* but will only be used if `show` is `1`.
@@ -124,8 +112,7 @@ wr @ depth 5 O: 39.00% (39/100)
         — draws: 8.00% (8/100)
 ```
 
-AIs play move-by-move at depth `7` for `1` game, waiting `1` second (`1000ms`)
-between turns:
+AIs play move-by-move at depth `7` for `1` game, waiting `1` second (`1000ms`) between turns:
 
 ```bash
 ./ut3_oxide ava 7 7 1 1 1000
@@ -135,27 +122,17 @@ between turns:
 
 ## How to Play
 
-The tutorial is a great place to practically understand the rules but here is
-an overview:
+The tutorial is a great place to practically understand the rules but here is an overview:
 
 ```bash
 ./ut3_oxide tutorial
 ```
 
-As with regular '[Tic Tac Toe](https://en.wikipedia.org/wiki/Tic-tac-toe)'[^1],
-the goal is to win by making a 3-in-a-line. However, UT3 diverges with two key
-elements:
+As with regular '[Tic Tac Toe](https://en.wikipedia.org/wiki/Tic-tac-toe)'[^1], the goal is to win by making a 3-in-a-line. However, UT3 diverges with two key elements:
 
-1. Expanding the board from *3x3* to *9x9* thereby netting 81 squares and 9
-   *miniboards*.
+1. Expanding the board from *3x3* to *9x9* thereby netting 81 squares and 9 *miniboards*.
 
-1. Miniboard-move sending: the previous move dictates which *miniboard* the
-   next move can be played in. For example, playing in the *top-centre* cell of
-any miniboard sends the opponent to the *top-centre* miniboard, thus *forcing*
-the next move to be played there. *However*, if that *miniboard*
-cannot be played in, because a player has won it or it's full, then they are
-permitted to play in any other *valid* [^2] *miniboard*. Thus, in a sense, you
-win by coercing your opponent into letting you win.
+1. Miniboard-move sending: the previous move dictates which *miniboard* the next move can be played in. For example, playing in the *top-centre* cell of any miniboard sends the opponent to the *top-centre* miniboard, thus *forcing* the next move to be played there. *However*, if that *miniboard* cannot be played in, because a player has won it or it's full, then they are permitted to play in any other *valid* [^2] *miniboard*. Thus, in a sense, you win by coercing your opponent into letting you win.
 
 ## Future Work
 
